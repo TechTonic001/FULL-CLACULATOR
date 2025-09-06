@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+        background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+        color: #fff;
+        min-height: 100vh;
+        padding: 20px;
+    }
+
+    .container {
+        /* max-width: 1200px; */
+        margin: 0 auto;
+    }
+
+    header {
+        text-align: center;
+        padding: 30px 0;
+    }
+
+    h1 {
+        font-size: 3.5rem;
+        margin-bottom: 10px;
+        text-align: center  ;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    .subtitle {
+        font-size: 1.2rem;
+        opacity: 0.9;
+        max-width: 800px;
+        margin: 0 auto 30px;
+    }
+
+    .projects-grid {
+        display: grid;
+
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 25px;
+        margin-top: 40px; 
+        max-width: 100%;
+        justify-items: center;
+    }
+
+    .project-card {
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        border-radius: 15px;
+        padding: 25px;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .project-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+    }
+
+    .project-card h2 {
+        font-size: 1.8rem;
+        margin-bottom: 15px;
+        color: #fdbb2d;
+    }
+
+    .project-card p {
+        margin-bottom: 20px;
+        line-height: 1.5;
+    }
+
+    .project-card .demo {
+        background: rgba(255, 255, 255, 0.2);
+        padding: 15px;
+        border-radius: 10px;
+        margin-bottom: 20px;
+    }
+
+
+    .btn {
+        display: inline-block;
+        background: #fdbb2d;
+        color: #1a2a6c;
+        padding: 10px 20px;
+        border-radius: 30px;
+        text-decoration: none;
+        font-weight: bold;
+        margin-top: 10px;
+        transition: all 0.3s ease;
+    }
+
+    .btn:hover {
+        background: #ffcc44;
+        transform: scale(1.05);
+    }
+
+    .calculator {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+        max-width: 250px;
+        margin: 0 auto;
+    }
+
+    .calculator-display {
+        grid-column: span 4;
+        background: rgba(0, 0, 0, 0.3);
+        padding: 15px;
+        text-align: right;
+        border-radius: 8px;
+        font-size: 1.5rem;
+        margin-bottom: 10px;
+        height: 50px;
+        overflow: hidden;
+    }
+
+    .calculator-btn {
+        padding: 12px;
+        border: none;
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.2);
+        color: white;
+        font-size: 1.2rem;
+        cursor: pointer;
+        transition: background 0.2s;
+    }
+
+    .calculator-btn:hover {
+        background: rgba(255, 255, 255, 0.3);
+    }
+
+    .calculator-btn.operator {
+        background: rgba(253, 187, 45, 0.3);
+    }
+
+    .calculator-btn.equals {
+        background: rgba(178, 31, 31, 0.6);
+    }
+            /* @media (max-width:50%) {
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+        } */
+</style>
+
+<body>
+<h1 >Full Working Calculator</h1>
+        <div class="projects-grid">
+            <!-- Calculator Project --> 
+            <div class="project-card">
+                <h2>Calculator</h2>
+                <p>A fully functional calculator that can perform basic arithmetic operations.</p>
+                <div class="demo">
+                    <div class="calculator">
+                        <div class="calculator-display" id="display">0</div>
+                        <button class="calculator-btn" onclick="clearDisplay()">C</button>
+                        <button class="calculator-btn operator" onclick="appendValue('/')">/</button>
+                        <button class="calculator-btn operator" onclick="appendValue('*')">×</button>
+                        <button class="calculator-btn operator" onclick="appendValue('-')">-</button>
+                        <button class="calculator-btn" onclick="appendValue('7')">7</button>
+                        <button class="calculator-btn" onclick="appendValue('8')">8</button>
+                        <button class="calculator-btn" onclick="appendValue('9')">9</button>
+                        <button class="calculator-btn operator" onclick="appendValue('+')">+</button>
+                        <button class="calculator-btn" onclick="appendValue('4')">4</button>
+                        <button class="calculator-btn" onclick="appendValue('5')">5</button>
+                        <button class="calculator-btn" onclick="appendValue('6')">6</button>
+                        <button class="calculator-btn equals" onclick="calculate()" style="grid-row: span 2">=</button>
+                        <button class="calculator-btn" onclick="appendValue('1')">1</button>
+                        <button class="calculator-btn" onclick="appendValue('2')">2</button>
+                        <button class="calculator-btn" onclick="appendValue('3')">3</button>
+                        <button class="calculator-btn" onclick="appendValue('0')" style="grid-column: span 2">0</button>
+                        <button class="calculator-btn" onclick="appendValue('.')">.</button>
+                    </div>
+                </div>
+            
+            </div>
+
+        </div>
+
+</body>
+<script>
+    let displayValue = '0';
+
+    function updateDisplay() {
+        document.getElementById('display').innerText = displayValue;
+    }
+
+    function appendValue(value) {
+        if (displayValue === '0' && value !== '.') {
+            displayValue = value;
+        } else {
+            displayValue += value;
+        }
+        updateDisplay();
+    }
+
+    function clearDisplay() {
+        displayValue = '0';
+        updateDisplay();
+    }
+
+    function calculate() {
+        try {
+            displayValue = eval(displayValue).toString();
+        } catch (error) {
+            displayValue = 'Error';
+        }
+        updateDisplay();
+    }
+
+
+</script>
+
+</html>
